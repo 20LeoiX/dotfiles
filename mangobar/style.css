@@ -14,7 +14,7 @@
   font-family: "JetBrainsMono Nerd Font", monospace;
   font-size: 14px;
   font-weight: bold;
-  background-color: @bg;
+  background-color: none;
   color: @fg;
 }
 
@@ -38,7 +38,7 @@
 }
 
 #tags:hover {
-  background-color: @bg;
+  background-color: none;
   color: @white;
 }
 
