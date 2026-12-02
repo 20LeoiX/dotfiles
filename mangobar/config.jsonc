@@ -4,13 +4,15 @@
   "sys-interval": 2,
 
   "modules-left": [
-    "custom/arch",
+    "custom/name",
     "workspaces",
     "custom/sep",
     "custom/player"
   ],
   "modules-center": [],
   "modules-right": [
+    "custom/sep",
+    "pulseaudio",
     "custom/sep",
     "battery",
     "custom/sep",
@@ -28,7 +30,7 @@
     "on-click": "activate"
   },
 
-  "custom/arch": {
+  "custom/name": {
     "exec": "printf ' /leon'",
     "format": "{}"
   },
@@ -38,15 +40,13 @@
     "format": "{}"
   },
 
-  "custom/player": {
-    "exec": "playerctl -p drift metadata --format='{{status}}|{{artist}} - {{title}}' 2>/dev/null | sed 's/^Playing|/ /; s/^Paused|/󰐊 /; s/^Stopped|//'",
-    "interval": 2,
-    "format": "{}",
-    "max-length": 45
-  },
-
   "battery": {
     "format": "BAT: {percent}%"
+  },
+
+  "pulseaudio": {
+    "format": "Vol: {volume}%",
+    "format-muted": "Muted"
   },
 
   "cpu": {

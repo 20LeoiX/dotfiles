@@ -57,9 +57,14 @@
   color: @mag;
 }
 
+#volume {
+  padding: 0 8px;
+  color: @mag;
+}
+
 #cpu {
   padding: 0 8px;
-  color: @grn;
+  color: @mag;
 }
 
 #custom-memory {
@@ -67,17 +72,12 @@
   color: @mag;
 }
 
-#custom-player {
-  padding: 0 8px;
-  color: @grn;
-}
-
 #tray {
   padding: 0 8px;
   background-color: none;
 }
 
-#custom-arch {
+#name {
   font-size: 15px;
   color: @grn;
 }
