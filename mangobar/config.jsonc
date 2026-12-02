@@ -1,0 +1,71 @@
+{
+  "height": 30,
+  "layer": "top",
+  "sys-interval": 2,
+
+  "modules-left": [
+    "custom/arch",
+    "workspaces",
+    "custom/sep",
+    "custom/player"
+  ],
+  "modules-center": [],
+  "modules-right": [
+    "custom/sep",
+    "battery",
+    "custom/sep",
+    "cpu",
+    "custom/sep",
+    "custom/memory",
+    "custom/sep",
+    "clock#time",
+    "custom/sep",
+    "tray"
+  ],
+
+  "workspaces": {
+    "hide-empty": false,
+    "on-click": "activate"
+  },
+
+  "custom/arch": {
+    "exec": "printf ' /leon'",
+    "format": "{}"
+  },
+
+  "custom/sep": {
+    "exec": "printf '|'",
+    "format": "{}"
+  },
+
+  "custom/player": {
+    "exec": "playerctl -p drift metadata --format='{{status}}|{{artist}} - {{title}}' 2>/dev/null | sed 's/^Playing|/ /; s/^Paused|/󰐊 /; s/^Stopped|//'",
+    "interval": 2,
+    "format": "{}",
+    "max-length": 45
+  },
+
+  "battery": {
+    "format": "BAT: {percent}%"
+  },
+
+  "cpu": {
+    "format": "CPU: {usage}%",
+    "interval": 1
+  },
+
+  "custom/memory": {
+    "exec": "free -h | awk '/^Mem:/ {print \"RAM: \" $3}'",
+    "interval": 2,
+    "format": "{}"
+  },
+
+  "clock#time": {
+    "format": "{:L%H:%M}",
+    "format-alt": "{:L%Y-%m-%d}"
+  },
+
+  "tray": {
+    "spacing": 10
+  }
+}

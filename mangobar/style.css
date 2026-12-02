@@ -1,0 +1,83 @@
+@define-color bg    #080617;
+@define-color fg    #d0c9f5;
+@define-color blk   #211b46;
+@define-color red   #c879a9;
+@define-color grn   #9b8bd4;
+@define-color ylw   #b6a0e8;
+@define-color blu   #7379d8;
+@define-color mag   #c099ff;
+@define-color cyn   #9b9cf8;
+@define-color brblk #403b70;
+@define-color white #e4ddff;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: @bg;
+  color: @fg;
+}
+
+#tags {
+  padding: 0 2px;
+  color: @cyn;
+}
+
+#tags.active {
+  color: @cyn;
+  border-radius: 0;
+}
+
+#tags.empty {
+  color: @white;
+}
+
+#tags.urgent {
+  background-color: @red;
+  border-radius: 0;
+}
+
+#tags:hover {
+  background-color: @bg;
+  color: @white;
+}
+
+#clock {
+  padding: 0 8px;
+  color: @cyn;
+}
+
+#custom-sep {
+  padding: 0 8px;
+  color: @brblk;
+}
+
+#battery {
+  padding: 0 8px;
+  color: @mag;
+}
+
+#cpu {
+  padding: 0 8px;
+  color: @grn;
+}
+
+#custom-memory {
+  padding: 0 8px;
+  color: @mag;
+}
+
+#custom-player {
+  padding: 0 8px;
+  color: @grn;
+}
+
+#tray {
+  padding: 0 8px;
+  background-color: none;
+}
+
+#custom-arch {
+  font-size: 15px;
+  color: @grn;
+}
