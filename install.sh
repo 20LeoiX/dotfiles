@@ -7,7 +7,7 @@ usage() {
   cat <<'USAGE'
 Usage: ./install.sh [--dry-run | --help]
 
-Install the included configs under ~/.config and Wallpapers under ~/Pictures.
+Install the included configs from ./dots under ~/.config and Wallpapers under ~/Pictures.
 Existing files and folders at install locations are moved into a private,
 timestamped backup under ~/.local/state/dotfiles-backups before replacement.
 USAGE
@@ -37,6 +37,7 @@ if [[ -z "${HOME:-}" || ! -d "$HOME" ]]; then
 fi
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+dotfiles_dir="$repo_dir/dots"
 
 # Each entry maps one repository directory to its standard user config path.
 sources=(mango mangobar fish foot fuzzel fastfetch Wallpapers)
@@ -51,8 +52,8 @@ destinations=(
 )
 
 for source in "${sources[@]}"; do
-  if [[ ! -d "$repo_dir/$source" ]]; then
-    printf 'Error: required source directory is missing: %s\n' "$repo_dir/$source" >&2
+  if [[ ! -d "$dotfiles_dir/$source" ]]; then
+    printf 'Error: required source directory is missing: %s\n' "$dotfiles_dir/$source" >&2
     exit 1
   fi
 done
@@ -69,7 +70,7 @@ rollback() {
     printf 'Install failed; rolling back changes made by this run.\n' >&2
     for ((i = ${#destinations[@]} - 1; i >= 0; i--)); do
       dest=${destinations[i]}
-      if [[ ${installed[i]:-0} == 1 && -L "$dest" && "$(readlink "$dest")" == "${repo_dir}/${sources[i]}" ]]; then
+      if [[ ${installed[i]:-0} == 1 && -L "$dest" && "$(readlink "$dest")" == "${dotfiles_dir}/${sources[i]}" ]]; then
         rm "$dest" || printf 'Could not remove new link: %s\n' "$dest" >&2
       fi
       backup=${backup_paths[i]:-}
@@ -87,7 +88,7 @@ rollback() {
 trap rollback EXIT
 
 for i in "${!sources[@]}"; do
-  source_path="$repo_dir/${sources[i]}"
+  source_path="$dotfiles_dir/${sources[i]}"
   dest="${destinations[i]}"
   if [[ -L "$dest" && "$(readlink "$dest")" == "$source_path" ]]; then
     printf 'Already linked: %s\n' "$dest"
